@@ -10,7 +10,7 @@ By participating in this project, you agree to maintain a respectful and inclusi
 
 ### Reporting Bugs
 
-1. Check if the bug has already been reported in [Issues](https://github.com/yourusername/digital-receptionist/issues)
+1. Check if the bug has already been reported in [Issues](https://github.com/mrinzamamasghar/digital-receptionist/issues)
 2. If not, create a new issue with:
    - Clear title and description
    - Steps to reproduce
@@ -30,7 +30,7 @@ By participating in this project, you agree to maintain a respectful and inclusi
 
 1. **Fork the repository**
    ```bash
-   git clone https://github.com/yourusername/digital-receptionist.git
+   git clone https://github.com/mrinzamamasghar/digital-receptionist.git
    cd digital-receptionist
    ```
 
@@ -179,7 +179,7 @@ digital-receptionist/
 
 ## Getting Help
 
-- 💬 Join discussions in [GitHub Discussions](https://github.com/yourusername/digital-receptionist/discussions)
+- 💬 Join discussions in [GitHub Discussions](https://github.com/mrinzamamasghar/digital-receptionist/discussions)
 - 📧 Email: support@yourdomain.com
 - 📖 Check existing documentation
 

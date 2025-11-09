@@ -109,7 +109,7 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/digital-receptionist.git
+   git clone https://github.com/mrinzamamasghar/digital-receptionist.git
    cd digital-receptionist
    ```
 
@@ -135,7 +135,7 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/digital-receptionist.git
+   git clone https://github.com/mrinzamamasghar/digital-receptionist.git
    cd digital-receptionist
    ```
 
@@ -483,8 +483,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 For support and questions:
 - 📧 Email: support@yourdomain.com
-- 💬 Issues: [GitHub Issues](https://github.com/yourusername/digital-receptionist/issues)
-- 📖 Documentation: [Wiki](https://github.com/yourusername/digital-receptionist/wiki)
+- 💬 Issues: [GitHub Issues](https://github.com/mrinzamamasghar/digital-receptionist/issues)
+- 📖 Documentation: [Wiki](https://github.com/mrinzamamasghar/digital-receptionist/wiki)
 
 ## 🙏 Acknowledgments
 

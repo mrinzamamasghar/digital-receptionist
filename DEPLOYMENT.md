@@ -98,7 +98,7 @@ sudo apt install -y nodejs npm postgresql docker.io docker-compose
 
 4. **Clone and setup:**
 ```bash
-git clone https://github.com/yourusername/digital-receptionist.git
+git clone https://github.com/mrinzamamasghar/digital-receptionist.git
 cd digital-receptionist
 ./scripts/setup.sh
 ```
@@ -153,7 +153,7 @@ apt update && apt upgrade -y
 curl -fsSL https://get.docker.com -o get-docker.sh
 sh get-docker.sh
 apt install -y docker-compose git
-git clone https://github.com/yourusername/digital-receptionist.git
+git clone https://github.com/mrinzamamasghar/digital-receptionist.git
 cd digital-receptionist
 docker-compose up -d
 ```
@@ -225,7 +225,7 @@ sudo -u postgres createuser -s yourusername
 
 4. **Clone and setup:**
 ```bash
-git clone https://github.com/yourusername/digital-receptionist.git
+git clone https://github.com/mrinzamamasghar/digital-receptionist.git
 cd digital-receptionist
 npm install
 npm run build

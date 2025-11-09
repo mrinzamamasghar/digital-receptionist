@@ -17,7 +17,7 @@ This guide provides instructions for setting up the Digital Receptionist on Wind
 
 2. **Clone the repository**
    ```powershell
-   git clone https://github.com/yourusername/digital-receptionist.git
+   git clone https://github.com/mrinzamamasghar/digital-receptionist.git
    cd digital-receptionist
    ```
 
@@ -44,7 +44,7 @@ This guide provides instructions for setting up the Digital Receptionist on Wind
 
 2. **Clone repository**
    ```powershell
-   git clone https://github.com/yourusername/digital-receptionist.git
+   git clone https://github.com/mrinzamamasghar/digital-receptionist.git
    cd digital-receptionist
    ```
 
@@ -125,7 +125,7 @@ For the best experience, consider using WSL2:
 
 2. **Open Ubuntu terminal and follow the Linux setup**
    ```bash
-   cd /mnt/c/Users/YourUsername/path/to/digital-receptionist
+   cd /mnt/c/Users/mrinzamamasghar/path/to/digital-receptionist
    ./scripts/setup.sh
    ```
 
