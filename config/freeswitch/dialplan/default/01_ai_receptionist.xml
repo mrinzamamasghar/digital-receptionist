@@ -1,0 +1,36 @@
+<!-- 
+  FreeSWITCH Dialplan Configuration for AI Receptionist
+  Place this file in: /etc/freeswitch/dialplan/default/01_ai_receptionist.xml
+-->
+
+<include>
+  <extension name="route_to_ai_receptionist">
+    <condition field="destination_number" expression="^(\+?1?\d{10})$">
+      <!-- Answer the call -->
+      <action application="answer"/>
+      
+      <!-- Set caller ID -->
+      <action application="set" data="effective_caller_id_name=${BUSINESS_NAME}"/>
+      <action application="set" data="effective_caller_id_number=${destination_number}"/>
+      
+      <!-- Log the call -->
+      <action application="log" data="INFO Routing call to AI Receptionist - From: ${caller_id_number} To: ${destination_number}"/>
+      
+      <!-- Bridge to Twilio SIP trunk -->
+      <action application="bridge" data="sofia/gateway/twilio_trunk/${destination_number}"/>
+      
+      <!-- Hangup if bridge fails -->
+      <action application="hangup"/>
+    </condition>
+  </extension>
+
+  <!-- Fallback to voicemail -->
+  <extension name="fallback_voicemail">
+    <condition field="destination_number" expression="^voicemail$">
+      <action application="answer"/>
+      <action application="sleep" data="1000"/>
+      <action application="voicemail" data="default ${domain_name} ${dialed_extension}"/>
+    </condition>
+  </extension>
+</include>
+

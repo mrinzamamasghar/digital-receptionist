@@ -1,0 +1,38 @@
+<!-- 
+  FreeSWITCH Twilio SIP Trunk Configuration
+  Place this file in: /etc/freeswitch/sip_profiles/external/twilio.xml
+-->
+
+<include>
+  <gateway name="twilio_trunk">
+    <!-- Twilio SIP Domain -->
+    <param name="proxy" value="${TWILIO_SIP_DOMAIN}"/>
+    <param name="register-proxy" value="${TWILIO_SIP_DOMAIN}"/>
+    
+    <!-- Authentication -->
+    <param name="username" value="${TWILIO_SIP_USERNAME}"/>
+    <param name="password" value="${TWILIO_AUTH_TOKEN}"/>
+    <param name="realm" value="${TWILIO_SIP_DOMAIN}"/>
+    
+    <!-- Registration -->
+    <param name="register" value="true"/>
+    <param name="retry-seconds" value="30"/>
+    <param name="caller-id-in-from" value="true"/>
+    
+    <!-- Media Settings -->
+    <param name="expire-seconds" value="600"/>
+    <param name="ping" value="25"/>
+    
+    <!-- Extension Settings -->
+    <param name="extension" value="auto_to_user"/>
+    <param name="context" value="public"/>
+    
+    <!-- Codec Settings -->
+    <param name="codec-prefs" value="PCMU,PCMA,G722"/>
+    
+    <!-- SIP Settings -->
+    <param name="rtp-timeout-sec" value="300"/>
+    <param name="rtp-hold-timeout-sec" value="1800"/>
+  </gateway>
+</include>
+

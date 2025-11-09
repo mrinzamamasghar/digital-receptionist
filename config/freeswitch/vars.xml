@@ -1,0 +1,24 @@
+<!-- 
+  FreeSWITCH Variables Configuration
+  Place this file in: /etc/freeswitch/vars.xml (or include in main vars.xml)
+-->
+
+<include>
+  <!-- Business Configuration -->
+  <X-PRE-PROCESS cmd="set" data="BUSINESS_NAME=${BUSINESS_NAME}"/>
+  <X-PRE-PROCESS cmd="set" data="BUSINESS_PHONE=${BUSINESS_PHONE}"/>
+  
+  <!-- Twilio SIP Configuration -->
+  <X-PRE-PROCESS cmd="set" data="TWILIO_SIP_DOMAIN=${TWILIO_SIP_DOMAIN}"/>
+  <X-PRE-PROCESS cmd="set" data="TWILIO_SIP_USERNAME=${TWILIO_SIP_USERNAME}"/>
+  <X-PRE-PROCESS cmd="set" data="TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}"/>
+  
+  <!-- Server Configuration -->
+  <X-PRE-PROCESS cmd="set" data="external_rtp_ip=auto-nat"/>
+  <X-PRE-PROCESS cmd="set" data="external_sip_ip=auto-nat"/>
+  
+  <!-- Default Codec -->
+  <X-PRE-PROCESS cmd="set" data="global_codec_prefs=PCMU,PCMA,G722"/>
+  <X-PRE-PROCESS cmd="set" data="outbound_codec_prefs=PCMU,PCMA,G722"/>
+</include>
+

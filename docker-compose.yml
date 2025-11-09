@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: digital-receptionist-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-digital_receptionist}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Digital Receptionist Backend
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: digital-receptionist-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: ${PORT:-3000}
+      HOST: ${HOST:-0.0.0.0}
+
+      # Database
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-digital_receptionist}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+
+      # Twilio
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER}
+      TWILIO_SIP_USERNAME: ${TWILIO_SIP_USERNAME}
+      TWILIO_SIP_DOMAIN: ${TWILIO_SIP_DOMAIN}
+
+      # ElevenLabs
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID}
+      ELEVENLABS_MODEL_ID: ${ELEVENLABS_MODEL_ID:-eleven_monolingual_v1}
+
+      # FreeSWITCH
+      FREESWITCH_HOST: ${FREESWITCH_HOST:-freeswitch}
+      FREESWITCH_PORT: ${FREESWITCH_PORT:-8021}
+      FREESWITCH_PASSWORD: ${FREESWITCH_PASSWORD:-ClueCon}
+
+      # Business Configuration
+      BUSINESS_NAME: ${BUSINESS_NAME}
+      BUSINESS_HOURS: ${BUSINESS_HOURS}
+      BUSINESS_PHONE: ${BUSINESS_PHONE}
+      BUSINESS_TIMEZONE: ${BUSINESS_TIMEZONE:-America/New_York}
+
+      # AI Configuration
+      AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.7}
+      AI_TRANSFER_KEYWORDS: ${AI_TRANSFER_KEYWORDS}
+
+      # Queue Configuration
+      SUPPORT_QUEUE_NAME: ${SUPPORT_QUEUE_NAME:-SupportQueue}
+      MAX_QUEUE_TIME: ${MAX_QUEUE_TIME:-300}
+
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+      # WebSocket
+      WS_PORT: ${WS_PORT:-8080}
+      WS_PATH: ${WS_PATH:-/conversation}
+    ports:
+      - "3000:3000"
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # FreeSWITCH (Optional - can run separately)
+  freeswitch:
+    image: signalwire/freeswitch:latest
+    container_name: digital-receptionist-freeswitch
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      BUSINESS_NAME: ${BUSINESS_NAME}
+      BUSINESS_PHONE: ${BUSINESS_PHONE}
+      TWILIO_SIP_DOMAIN: ${TWILIO_SIP_DOMAIN}
+      TWILIO_SIP_USERNAME: ${TWILIO_SIP_USERNAME}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+    volumes:
+      - ./config/freeswitch/sip_profiles:/etc/freeswitch/sip_profiles
+      - ./config/freeswitch/dialplan:/etc/freeswitch/dialplan
+      - ./config/freeswitch/vars.xml:/etc/freeswitch/vars.xml
+      - freeswitch_data:/var/lib/freeswitch
+    ports:
+      - "5060:5060/udp"
+      - "5060:5060/tcp"
+      - "5080:5080/udp"
+      - "5080:5080/tcp"
+      - "8021:8021"
+      - "16384-16394:16384-16394/udp"
+
+volumes:
+  postgres_data:
+    driver: local
+  freeswitch_data:
+    driver: local
+
+networks:
+  default:
+    name: digital-receptionist-network
